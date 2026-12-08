@@ -1,0 +1,212 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#171717">
+<title>Слот наш</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #F5F1E8;
+    color: #242424;
+}
+
+header {
+    background: #171717;
+    color: #F5F1E8;
+    padding: 38px 24px 34px;
+    border-bottom: 3px solid #C6A15B;
+}
+
+.header-inner {
+    max-width: 500px;
+    margin: auto;
+}
+
+h1 {
+    font-size: 34px;
+    margin: 0 0 10px;
+    letter-spacing: -1px;
+}
+
+.tagline {
+    color: #C6A15B;
+    font-size: 16px;
+    margin: 0 0 22px;
+}
+
+.description {
+    color: #D2CEC5;
+    font-size: 14px;
+    line-height: 1.6;
+    margin: 0;
+}
+
+main {
+    max-width: 500px;
+    margin: auto;
+    padding: 28px 20px;
+}
+
+.section-title {
+    font-size: 21px;
+    margin: 0 0 20px;
+}
+
+.card {
+    background: #FFFFFF;
+    border: 1px solid #E5DED0;
+    border-radius: 18px;
+    padding: 23px;
+    margin-bottom: 17px;
+    box-shadow: 0 5px 20px rgba(32, 32, 32, 0.04);
+}
+
+.icon {
+    width: 48px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #F5F1E8;
+    border-radius: 14px;
+    margin-bottom: 17px;
+}
+
+.icon svg {
+    width: 27px;
+    height: 27px;
+    fill: none;
+    stroke: #A9823D;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.card h3 {
+    font-size: 19px;
+    margin: 0 0 10px;
+}
+
+.card p {
+    color: #77736D;
+    font-size: 14px;
+    line-height: 1.6;
+    margin: 0 0 17px;
+}
+
+.price {
+    color: #A9823D;
+    font-size: 22px;
+    font-weight: bold;
+    margin-bottom: 5px;
+}
+
+button {
+    width: 100%;
+    border: none;
+    border-radius: 12px;
+    padding: 16px;
+    margin-top: 13px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.paid-button {
+    background: #C6A15B;
+    color: #171717;
+}
+
+.free-button {
+    background: #202020;
+    color: #F5F1E8;
+}
+
+button:active {
+    transform: scale(0.98);
+}
+
+footer {
+    text-align: center;
+    color: #A39B8E;
+    font-size: 11px;
+    letter-spacing: 2px;
+    padding: 15px 20px 30px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="header-inner">
+        <h1>Слот наш</h1>
+        <p class="tagline">Первый шаг к мечте</p>
+        <p class="description">
+            Сервис для поиска слотов на туристическую визу Франции (тип C)
+        </p>
+    </div>
+</header>
+
+<main>
+    <h2 class="section-title">Выберите услугу</h2>
+
+    <section class="card">
+        <div class="icon">
+            <!-- Календарь с галочкой -->
+            <svg viewBox="0 0 24 24">
+                <rect x="3" y="5" width="18" height="16" rx="2"/>
+                <path d="M7 3v4M17 3v4M3 10h18"/>
+                <path d="m8 15 2.5 2.5L16 12"/>
+            </svg>
+        </div>
+
+        <h3>Поймать слот</h3>
+        <p>
+            Помощь с поиском свободной даты и прохождением записи.
+        </p>
+
+        <div class="price">3 000 ₽</div>
+
+        <button class="paid-button"
+            onclick="alert('Скоро здесь появится оформление заявки!')">
+            Оставить заявку
+        </button>
+    </section>
+
+    <section class="card">
+        <div class="icon">
+            <!-- Глаз: мониторинг свободных дат -->
+            <svg viewBox="0 0 24 24">
+                <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/>
+                <circle cx="12" cy="12" r="3"/>
+            </svg>
+        </div>
+
+        <h3>Бесплатные уведомления</h3>
+        <p>
+            Узнать одним из первых о появлении новых свободных дат для записи.
+        </p>
+
+        <button class="free-button"
+            onclick="alert('Скоро здесь появится подключение уведомлений!')">
+            Подписаться
+        </button>
+    </section>
+</main>
+
+<footer>
+    СЛОТ НАШ · 2026
+</footer>
+
+</body>
+</html>

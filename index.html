@@ -1,5 +1,4 @@
 
-
 <!DOCTYPE html>
 <html lang="ru">
 <head>
@@ -40,7 +39,8 @@ body {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-bottom: 28px;
+    gap: 10px;
+    margin-bottom: 25px;
 }
 
 .logo {
@@ -48,6 +48,7 @@ body {
     align-items: center;
     font-size: 20px;
     font-weight: 800;
+    white-space: nowrap;
 }
 
 .logo-icon {
@@ -65,6 +66,7 @@ body {
     background: var(--blue);
     font-size: 12px;
     font-weight: 700;
+    text-align: center;
 }
 
 /* Главный блок */
@@ -99,7 +101,7 @@ h1 {
     opacity: .75;
 }
 
-/* Карточки услуг */
+/* Карточки */
 
 .services {
     display: grid;
@@ -147,6 +149,7 @@ h1 {
 
 .button {
     display: block;
+    width: 100%;
     padding: 16px 18px;
     border: none;
     border-radius: 18px;
@@ -154,9 +157,11 @@ h1 {
     color: var(--cream);
     text-align: center;
     text-decoration: none;
+    font-family: inherit;
     font-size: 14px;
     font-weight: 800;
     transition: transform .2s, opacity .2s;
+    cursor: pointer;
 }
 
 .button:hover {
@@ -185,9 +190,177 @@ h1 {
     opacity: .5;
 }
 
-/* Адаптация под телефон */
+/* БЕСПЛАТНАЯ СТРАНИЦА */
+
+#free-page .hero {
+    margin-bottom: 17px;
+}
+
+#free-page .hero h1 {
+    margin-bottom: 0;
+    font-size: 34px;
+    line-height: 1.12;
+}
+
+#free-page > .card {
+    margin-top: 15px;
+}
+
+#free-page .card h2 {
+    margin-bottom: 18px;
+}
+
+/* Шаги */
+
+#free-page .step {
+    padding: 17px;
+    margin-top: 12px;
+    border-radius: 19px;
+    background: var(--lemon);
+}
+
+#free-page .step h3 {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0 0 11px;
+    font-size: 15px;
+    line-height: 1.4;
+}
+
+.step-number {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 39px;
+    height: 29px;
+    padding: 0 9px;
+    border-radius: 30px;
+    background: var(--blue);
+    color: var(--brown);
+    font-size: 12px;
+    font-weight: 800;
+    flex-shrink: 0;
+}
+
+#free-page .step p {
+    margin: 0;
+    font-size: 13px;
+    line-height: 1.65;
+    opacity: .8;
+}
+
+/* Важно */
+
+#free-page .note {
+    padding: 19px 21px;
+    margin: 15px 0 0;
+    border-radius: 22px;
+    background: var(--blue);
+    color: var(--brown);
+    text-align: left;
+    font-size: 13px;
+    line-height: 1.6;
+    opacity: 1;
+    box-shadow: 0 7px 20px rgba(67,48,46,.04);
+}
+
+#free-page .note h3 {
+    margin: 0 0 7px;
+    font-size: 17px;
+    font-weight: 800;
+}
+
+/* Выбор города */
+
+.city-list {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+}
+
+.city {
+    min-height: 49px;
+    padding: 10px;
+    border: 1px solid rgba(67,48,46,.10);
+    border-radius: 16px;
+    background: var(--lemon);
+    color: var(--brown);
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background .2s, color .2s, transform .2s;
+}
+
+.city:hover {
+    transform: translateY(-2px);
+}
+
+.city.active {
+    background: var(--brown);
+    color: var(--cream);
+    border-color: var(--brown);
+}
+
+/* Вопросы и ответы */
+
+.faq-list {
+    display: grid;
+    gap: 11px;
+}
+
+.faq-item {
+    padding: 15px;
+    border-radius: 19px;
+    background: #F4FAFC;
+    border: 1px solid var(--blue);
+}
+
+.faq-question {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    margin: 0;
+    font-size: 14px;
+    font-weight: 800;
+    line-height: 1.45;
+}
+
+.faq-number {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 34px;
+    height: 34px;
+    border-radius: 12px;
+    background: var(--blue);
+    font-size: 12px;
+    font-weight: 800;
+    flex-shrink: 0;
+}
+
+.faq-item p {
+    margin: 10px 0 0 45px;
+    font-size: 13px;
+    line-height: 1.6;
+    opacity: .75;
+}
+#selected-city {
+    margin: 13px 0 0;
+    text-align: center;
+    font-size: 12px;
+    font-weight: 700;
+    opacity: .7;
+}
+
+/* Адаптация */
 
 @media (max-width: 380px) {
+    body {
+        padding: 20px 13px;
+    }
+
     h1 {
         font-size: 32px;
     }
@@ -203,6 +376,19 @@ h1 {
     .card h2 {
         font-size: 17px;
     }
+
+    .logo {
+        font-size: 18px;
+    }
+
+    .logo-icon {
+        width: 48px;
+    }
+
+    .pill {
+        font-size: 10px;
+        padding: 8px 10px;
+    }
 }
 </style>
 </head>
@@ -210,6 +396,10 @@ h1 {
 <body>
 
 <div class="container">
+
+<!-- ГЛАВНАЯ СТРАНИЦА -->
+
+<div id="home-page">
 
     <header class="header">
         <div class="logo">
@@ -223,7 +413,6 @@ h1 {
     </header>
 
     <section class="hero">
-
         <div class="eyebrow">
             Сервис записи в визовый центр Франции
         </div>
@@ -235,15 +424,11 @@ h1 {
         <p class="lead">
             Помогаем записаться на туристическую визу во Францию (тип C).
         </p>
-
     </section>
 
     <section class="services">
 
-        <!-- Платная услуга -->
-
         <article class="card">
-
             <div class="card-header">
                 <h2>⚡ Поймать слот</h2>
                 <span class="tag">Автоматическая запись</span>
@@ -256,13 +441,9 @@ h1 {
             <a class="button" href="?service=paid">
                 Подключить за 3 000 ₽
             </a>
-
         </article>
 
-        <!-- Бесплатная услуга -->
-
         <article class="card">
-
             <div class="card-header">
                 <h2>🔔 Уведомления</h2>
                 <span class="tag">Только уведомления</span>
@@ -275,7 +456,6 @@ h1 {
             <a class="button" href="?service=free">
                 Подписаться
             </a>
-
         </article>
 
     </section>
@@ -289,6 +469,173 @@ h1 {
     </footer>
 
 </div>
+
+<!-- БЕСПЛАТНАЯ СТРАНИЦА -->
+
+<div id="free-page" style="display: none;">
+
+    <header class="header">
+        <div class="logo">
+            <img class="logo-icon" src="logo-icon.png" alt="">
+            Слот наш
+        </div>
+
+        <div class="pill">
+            Франция · C
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="eyebrow">Бесплатно</div>
+        <h1>Ловлю свободные даты</h1>
+    </section>
+
+    <section class="card">
+        <h2>Как это работает?</h2>
+
+        <div class="step">
+            <h3>
+                <span class="step-number">01</span>
+                Я нахожу свободные даты
+            </h3>
+            <p>
+                Как только появляется свободное время для записи,
+                я сразу пишу тебе в Telegram и присылаю доступные даты.
+            </p>
+        </div>
+
+        <div class="step">
+            <h3>
+                <span class="step-number">02</span>
+                Ты переходишь на VFS Global
+            </h3>
+            <p>
+                Открываешь сайт VFS Global и самостоятельно
+                записываешься на подходящую дату.
+            </p>
+        </div>
+    </section>
+
+    <div class="note">
+        <h3>Важно!</h3>
+        Свободные окна могут разбираться за считаные минуты.
+        Обязательно включи звук уведомлений Telegram и следи за сообщениями.
+    </div>
+
+    <section class="card">
+        <h2>Выбери город подачи</h2>
+
+        <div class="city-list">
+            <button type="button" class="city active" data-city="Москва" aria-pressed="true">Москва ✓</button>
+            <button type="button" class="city" data-city="Санкт-Петербург" aria-pressed="false">Санкт-Петербург</button>
+            <button type="button" class="city" data-city="Новосибирск" aria-pressed="false">Новосибирск</button>
+            <button type="button" class="city" data-city="Краснодар" aria-pressed="false">Краснодар</button>
+            <button type="button" class="city" data-city="Калининград" aria-pressed="false">Калининград</button>
+            <button type="button" class="city" data-city="Екатеринбург" aria-pressed="false">Екатеринбург</button>
+        </div>
+    </section>
+
+<section class="card">
+    <h2>Вопросы и ответы</h2>
+
+    <div class="faq-list">
+
+        <div class="faq-item">
+            <h3 class="faq-question">
+                <span class="faq-number">01</span>
+                Это действительно бесплатно?
+            </h3>
+            <p>Да, подписка на уведомления бесплатная.</p>
+        </div>
+
+        <div class="faq-item">
+            <h3 class="faq-question">
+                <span class="faq-number">02</span>
+                Куда приходят уведомления?
+            </h3>
+            <p>В личный чат с ботом «Слот наш» в Telegram.</p>
+        </div>
+
+        <div class="faq-item">
+            <h3 class="faq-question">
+                <span class="faq-number">03</span>
+                Вы гарантируете запись?
+            </h3>
+            <p>Нет. Мы уведомляем о появлении свободных дат, но не бронируем их за тебя.</p>
+        </div>
+
+        <div class="faq-item">
+            <h3 class="faq-question">
+                <span class="faq-number">04</span>
+                Можно ли отказаться от уведомлений?
+            </h3>
+            <p>Да, от подписки можно будет отказаться в любой момент.</p>
+        </div>
+
+    </div>
+</section>    </section>
+
+    <section class="card">
+        <button class="button" id="subscribe-button" type="button">
+            Подписаться бесплатно
+        </button>
+
+        <p id="selected-city">
+            Город подачи: Москва
+        </p>
+    </section>
+
+    <footer class="footer">
+        Слот наш · Франция
+    </footer>
+
+</div>
+
+</div>
+
+<script>
+    // Переключение страниц
+
+    const params = new URLSearchParams(window.location.search);
+    const service = params.get("service");
+
+    const homePage = document.getElementById("home-page");
+    const freePage = document.getElementById("free-page");
+
+    if (service === "free") {
+        homePage.style.display = "none";
+        freePage.style.display = "block";
+    }
+
+    // Выбор города
+
+    const cityButtons = document.querySelectorAll(".city");
+    const selectedCityText = document.getElementById("selected-city");
+
+    cityButtons.forEach(function(button) {
+        button.addEventListener("click", function() {
+            const city = button.dataset.city;
+
+            cityButtons.forEach(function(item) {
+                item.classList.remove("active");
+                item.setAttribute("aria-pressed", "false");
+                item.textContent = item.dataset.city;
+            });
+
+            button.classList.add("active");
+            button.setAttribute("aria-pressed", "true");
+            button.textContent = city + " ✓";
+
+            selectedCityText.textContent = "Город подачи: " + city;
+        });
+    });
+
+    // Пока настоящая подписка не подключена
+
+    document.getElementById("subscribe-button").addEventListener("click", function() {
+        alert("Скоро здесь появится оформление бесплатной подписки. Пока она ещё не подключена.");
+    });
+</script>
 
 </body>
 </html>

@@ -197,6 +197,7 @@ h1 {
 }
 
 #free-page .hero h1 {
+    margin-top: 0;
     margin-bottom: 0;
     font-size: 34px;
     line-height: 1.12;
@@ -303,16 +304,16 @@ h1 {
     border-color: var(--brown);
 }
 
-/* Вопросы и ответы */
+/* FAQ — раскрывающийся список */
 
 .faq-list {
     display: grid;
-    gap: 11px;
+    gap: 10px;
 }
 
 .faq-item {
-    padding: 15px;
-    border-radius: 19px;
+    overflow: hidden;
+    border-radius: 17px;
     background: #F4FAFC;
     border: 1px solid var(--blue);
 }
@@ -321,10 +322,14 @@ h1 {
     display: flex;
     align-items: center;
     gap: 11px;
-    margin: 0;
-    font-size: 14px;
-    font-weight: 800;
-    line-height: 1.45;
+    width: 100%;
+    padding: 13px;
+    border: none;
+    background: transparent;
+    color: var(--brown);
+    font-family: inherit;
+    text-align: left;
+    cursor: pointer;
 }
 
 .faq-number {
@@ -340,12 +345,51 @@ h1 {
     flex-shrink: 0;
 }
 
-.faq-item p {
-    margin: 10px 0 0 45px;
+.faq-question-text {
+    flex: 1;
+    font-size: 14px;
+    font-weight: 800;
+    line-height: 1.45;
+}
+
+.faq-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 27px;
+    height: 27px;
+    border-radius: 50%;
+    background: var(--blue);
+    font-size: 20px;
+    font-weight: 500;
+    flex-shrink: 0;
+    transition: transform .2s;
+}
+
+.faq-answer {
+    display: none;
+    padding: 0 15px 15px 58px;
     font-size: 13px;
     line-height: 1.6;
-    opacity: .75;
+    color: var(--brown);
+    opacity: .78;
 }
+
+.faq-item.open .faq-answer {
+    display: block;
+}
+
+.faq-item.open .faq-toggle {
+    transform: rotate(180deg);
+}
+
+.faq-question:focus-visible {
+    outline: 2px solid var(--brown);
+    outline-offset: -3px;
+}
+
+/* Подпись выбранного города */
+
 #selected-city {
     margin: 13px 0 0;
     text-align: center;
@@ -486,7 +530,6 @@ h1 {
     </header>
 
     <section class="hero">
-        <div class="eyebrow">Бесплатно</div>
         <h1>Ловлю свободные даты</h1>
     </section>
 
@@ -535,45 +578,49 @@ h1 {
         </div>
     </section>
 
-<section class="card">
-    <h2>Вопросы и ответы</h2>
+    <section class="card">
+        <h2>Вопросы и ответы</h2>
 
-    <div class="faq-list">
+        <div class="faq-list">
 
-        <div class="faq-item">
-            <h3 class="faq-question">
-                <span class="faq-number">01</span>
-                Это действительно бесплатно?
-            </h3>
-            <p>Да, подписка на уведомления бесплатная.</p>
+            <div class="faq-item">
+                <button class="faq-question" type="button"
+                    aria-expanded="false">
+                    <span class="faq-number">01</span>
+                    <span class="faq-question-text">Куда приходят уведомления?</span>
+                    <span class="faq-toggle" aria-hidden="true">+</span>
+                </button>
+                <div class="faq-answer">
+                    В личный чат с ботом «Слот наш» в Telegram.
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <button class="faq-question" type="button"
+                    aria-expanded="false">
+                    <span class="faq-number">02</span>
+                    <span class="faq-question-text">Вы гарантируете запись?</span>
+                    <span class="faq-toggle" aria-hidden="true">+</span>
+                </button>
+                <div class="faq-answer">
+                    Нет. Мы уведомляем о появлении свободных дат, но не бронируем их за тебя.
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <button class="faq-question" type="button"
+                    aria-expanded="false">
+                    <span class="faq-number">03</span>
+                    <span class="faq-question-text">Можно ли выбрать несколько городов?</span>
+                    <span class="faq-toggle" aria-hidden="true">+</span>
+                </button>
+                <div class="faq-answer">
+                    Сейчас для уведомлений можно выбрать один город подачи.
+                </div>
+            </div>
+
         </div>
-
-        <div class="faq-item">
-            <h3 class="faq-question">
-                <span class="faq-number">02</span>
-                Куда приходят уведомления?
-            </h3>
-            <p>В личный чат с ботом «Слот наш» в Telegram.</p>
-        </div>
-
-        <div class="faq-item">
-            <h3 class="faq-question">
-                <span class="faq-number">03</span>
-                Вы гарантируете запись?
-            </h3>
-            <p>Нет. Мы уведомляем о появлении свободных дат, но не бронируем их за тебя.</p>
-        </div>
-
-        <div class="faq-item">
-            <h3 class="faq-question">
-                <span class="faq-number">04</span>
-                Можно ли отказаться от уведомлений?
-            </h3>
-            <p>Да, от подписки можно будет отказаться в любой момент.</p>
-        </div>
-
-    </div>
-</section>    </section>
+    </section>
 
     <section class="card">
         <button class="button" id="subscribe-button" type="button">
@@ -627,6 +674,32 @@ h1 {
             button.textContent = city + " ✓";
 
             selectedCityText.textContent = "Город подачи: " + city;
+        });
+    });
+
+    // FAQ: одновременно открыт только один вопрос
+
+    const faqItems = document.querySelectorAll(".faq-item");
+
+    faqItems.forEach(function(item) {
+        const question = item.querySelector(".faq-question");
+        const toggle = item.querySelector(".faq-toggle");
+
+        question.addEventListener("click", function() {
+            const wasOpen = item.classList.contains("open");
+
+            faqItems.forEach(function(otherItem) {
+                otherItem.classList.remove("open");
+                otherItem.querySelector(".faq-question")
+                    .setAttribute("aria-expanded", "false");
+                otherItem.querySelector(".faq-toggle").textContent = "+";
+            });
+
+            if (!wasOpen) {
+                item.classList.add("open");
+                question.setAttribute("aria-expanded", "true");
+                toggle.textContent = "−";
+            }
         });
     });
 
